@@ -29,3 +29,9 @@ LD_GOLDEN=1 go test ./seal   # regenerate testdata/golden.txt: only for a delibe
 - Static builds: `CGO_ENABLED=0`, `-trimpath`.
 - Go style: stdlib first, no new dependency for what a few lines do, no placeholder code. Mark deliberate shortcuts with a `ponytail:` comment naming the ceiling and the upgrade path.
 - Pull requests only, never push to `main`. PR title is a Conventional Commit, commits are signed off (`git commit -s`), merges are squash-only. Releases come from release-please.
+
+## CI
+
+- pull_request and push to `main`: test, platforms, security, cross, snapshot. tag `v*`: release.
+- No ruleset requires checks here, so the push run on `main` is the only test of a merged tree. Keep it.
+- Run `go vet ./... && go test -race -count=1 ./...` locally before opening a PR.

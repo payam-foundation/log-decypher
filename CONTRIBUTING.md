@@ -31,6 +31,10 @@ Every Go file starts with `// SPDX-License-Identifier: AGPL-3.0-only`.
 4. Required checks (tests, security, PR title, DCO) must pass. Merges are squash-only with a linear history.
 5. Releases are automated: release-please opens a release PR from the Conventional Commits on `main`. Merging it creates the tag `vX.Y.Z` and the release; the tag triggers the signed build. Never tag by hand.
 
+### CI
+
+PRs and pushes to `main` run test, platforms, security, cross and snapshot. Run `go vet ./... && go test -race -count=1 ./...` locally first and let CI confirm it.
+
 ## Licence of contributions
 
 By submitting a contribution you agree that it is licensed under the same terms as the repository (AGPL-3.0-only), and that you have the right to submit it. Sign off commits with `git commit -s` (Developer Certificate of Origin).
